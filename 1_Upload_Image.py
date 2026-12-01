@@ -151,7 +151,7 @@ if uploaded_file is not None:
 
     st.image(
         preview_image,
-        use_container_width=True
+        use_column_width=True
     )
 
     can_continue = (
