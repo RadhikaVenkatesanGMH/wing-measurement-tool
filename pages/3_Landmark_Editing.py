@@ -57,9 +57,11 @@ st.info(
 
     • Click directly on the image to move the selected landmark.
 
+        ◦ You must move to another landmark in the dropdown menu before the change to the previously selected landmark becomes visible.
+
     • Repeat until all landmarks have been checked.
 
-    • Return to the first landmark you edited and verify all placements.
+    • At the end, return to the first landmark you edited using the dropdown menu and verify all landmark placements.
 
     • Use the reference image below as a guide.
     """
@@ -81,10 +83,10 @@ st.caption(
 
 zoom = st.slider(
     "Zoom Level (%)",
-    min_value=100,
-    max_value=300,
-    value=150,
-    step=25
+    min_value=50,
+    max_value=200,
+    value=75,
+    step=10
 )
 
 landmark_names = [
@@ -153,6 +155,15 @@ display_image = Image.fromarray(
     cv2.cvtColor(
         image,
         cv2.COLOR_BGR2RGB
+    )
+)
+
+width, height = display_image.size
+
+display_image = display_image.resize(
+    (
+        int(width * zoom / 100),
+        int(height * zoom / 100)
     )
 )
 
