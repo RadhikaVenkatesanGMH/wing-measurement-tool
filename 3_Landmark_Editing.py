@@ -239,5 +239,5 @@ if st.button(
 ):
 
     st.switch_page(
-        "pages/4_Distance_Measurements.py"
+        "4_Distance_Measurements.py"
     )
