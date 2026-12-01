@@ -34,7 +34,7 @@ st.info(
 st.image(
     st.session_state.processed_image,
     caption="Prepared Wing Image",
-    use_container_width=True
+    use_column_width=True
 )
 
 if st.button(
@@ -90,7 +90,7 @@ if "annotated_image" in st.session_state:
     st.image(
         st.session_state.annotated_image,
         caption="Detected Landmarks",
-        use_container_width=True
+        use_column_width=True
     )
 
     st.success(
