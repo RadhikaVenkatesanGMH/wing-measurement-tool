@@ -2,7 +2,7 @@ import streamlit as st
 import cv2
 import numpy as np
 from PIL import Image
-from streamlit_drawable_canvas import st_canvas
+from streamlit_image_coordinates import streamlit_image_coordinates
 
 st.set_page_config(
     page_title="Landmark Editing",
@@ -46,7 +46,7 @@ with col2:
                 del st.session_state[key]
 
         st.switch_page(
-            "app.py"
+            "1_Upload_Image.py"
         )
 
 st.info(
@@ -55,19 +55,13 @@ st.info(
 
     • Select a landmark (A-H) from the dropdown menu.
 
-    • Click once where that landmark should be placed.
-
-    • Select a different landmark to confirm and save the previous location.
+    • Click directly on the image to move the selected landmark.
 
     • Repeat until all landmarks have been checked.
 
     • Return to the first landmark you edited and verify all placements.
 
-    **Note:** If a landmark appears to move unexpectedly after clicking,
-    do not click again. Select another landmark first to save the placement.
-
-    **Note:** Ignore the toolbar that appears after clicking on the image.
-    Do not use the undo, redo, draw, or delete buttons.
+    • Use the reference image below as a guide.
     """
 )
 
@@ -77,7 +71,7 @@ st.subheader(
 
 st.image(
     "AH_location.png",
-    caption="Reference Placement for Landmarks A–H",
+    caption="Reference Placement for Landmarks A-H",
     width=700
 )
 
@@ -91,10 +85,6 @@ zoom = st.slider(
     max_value=300,
     value=150,
     step=25
-)
-
-canvas_size = int(
-    800 * (zoom / 100)
 )
 
 landmark_names = [
@@ -116,14 +106,14 @@ st.caption(
 )
 
 colors = [
-    (0, 0, 255),      # A
-    (0, 255, 0),      # B
-    (255, 0, 0),      # C
-    (0, 255, 255),    # D
-    (255, 0, 255),    # E
-    (255, 255, 0),    # F
-    (0, 165, 255),    # G
-    (128, 0, 128)     # H
+    (0, 0, 255),
+    (0, 255, 0),
+    (255, 0, 0),
+    (0, 255, 255),
+    (255, 0, 255),
+    (255, 255, 0),
+    (0, 165, 255),
+    (128, 0, 128)
 ]
 
 image = np.array(
@@ -139,100 +129,46 @@ for i, point in enumerate(
 
     color = colors[i]
 
-    if i == selected_index:
+    radius = 30 if i == selected_index else 20
 
-        cv2.circle(
-            image,
-            (x, y),
-            45,
-            (255, 255, 255),
-            6
-        )
-
-        cv2.circle(
-            image,
-            (x, y),
-            30,
-            color,
-            -1
-        )
-
-    else:
-
-        cv2.circle(
-            image,
-            (x, y),
-            25,
-            color,
-            -1
-        )
+    cv2.circle(
+        image,
+        (x, y),
+        radius,
+        color,
+        -1
+    )
 
     cv2.putText(
         image,
         landmark_names[i],
-        (x + 45, y - 35),
+        (x + 35, y - 20),
         cv2.FONT_HERSHEY_SIMPLEX,
-        2,
+        1.2,
         color,
-        6
+        3
     )
 
-canvas_background = Image.fromarray(
-    image
-)
-
-canvas_result = st_canvas(
-    fill_color="rgba(255,255,255,0.1)",
-    stroke_width=1,
-    stroke_color="white",
-    background_image=canvas_background,
-    update_streamlit=True,
-    height=canvas_size,
-    width=canvas_size,
-    drawing_mode="point",
-    key="canvas"
-)
-
-if canvas_result.json_data is not None:
-
-    objects = canvas_result.json_data.get(
-        "objects",
-        []
+display_image = Image.fromarray(
+    cv2.cvtColor(
+        image,
+        cv2.COLOR_BGR2RGB
     )
-
-    if len(objects) > 0:
-
-        latest_point = objects[-1]
-
-        x_canvas = latest_point["left"]
-        y_canvas = latest_point["top"]
-
-        image_width = (
-            st.session_state.processed_image.width
-        )
-
-        image_height = (
-            st.session_state.processed_image.height
-        )
-
-        x_actual = (
-            x_canvas / canvas_size
-        ) * image_width
-
-        y_actual = (
-            y_canvas / canvas_size
-        ) * image_height
-
-        st.session_state.landmarks[
-            selected_index
-        ] = [
-            x_actual,
-            y_actual
-        ]
-
-st.caption(
-    "When all landmark positions have been verified, continue to Distance Measurements."
 )
+
+clicked = streamlit_image_coordinates(
+    display_image,
+    key="landmark_click"
+)
+
+if clicked is not None:
+
+    st.session_state.landmarks[
+        selected_index
+    ] = [
+        clicked["x"],
+        clicked["y"]
+    ]
 
 if st.button(
     "Continue To Distance Measurements"
