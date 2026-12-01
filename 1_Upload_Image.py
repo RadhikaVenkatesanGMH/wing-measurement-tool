@@ -59,8 +59,8 @@ uploaded_file = st.file_uploader(
 if uploaded_file is not None:
 
     image = Image.open(
-        uploaded_file
-    )
+    uploaded_file
+    ).convert("RGB")
 
     if "image" not in st.session_state:
 
