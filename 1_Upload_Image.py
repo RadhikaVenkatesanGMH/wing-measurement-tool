@@ -35,11 +35,11 @@ st.info(
 
     • Compare the uploaded image to the reference image below.
 
-    • Flip and rotate the wing until it matches the reference orientation.
+        ◦ Flip and rotate the wing until it matches the reference orientation.
 
-    • The broader portion of the wing should be positioned on the right.
+        ◦ The broader portion of the wing should be positioned on the right.
 
-    • The wing midline should appear horizontal.
+        ◦ The wing midline should appear horizontal.
 
     • Continue once the image has been properly oriented.
     """
