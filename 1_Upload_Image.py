@@ -189,5 +189,5 @@ if uploaded_file is not None:
             )
 
         st.switch_page(
-            "pages/2_Landmark_Detection.py"
+            "2_Landmark_Detection.py"
         )
