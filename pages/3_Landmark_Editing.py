@@ -150,18 +150,26 @@ display_image = Image.fromarray(
     )
 )
 
+DISPLAY_WIDTH = 1200
+
 clicked = streamlit_image_coordinates(
     display_image,
+    width=DISPLAY_WIDTH,
     key="landmark_click"
 )
 
 if clicked is not None:
 
+    scale_x = display_image.width / DISPLAY_WIDTH
+    scale_y = display_image.height / (
+        display_image.height * DISPLAY_WIDTH / display_image.width
+    )
+
     st.session_state.landmarks[
         selected_index
     ] = [
-        clicked["x"],
-        clicked["y"]
+        clicked["x"] * scale_x,
+        clicked["y"] * scale_y
     ]
 
 if st.button(
