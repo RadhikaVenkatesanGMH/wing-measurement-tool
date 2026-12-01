@@ -81,14 +81,6 @@ st.caption(
     "Use the reference image above as a guide when positioning landmarks."
 )
 
-zoom = st.slider(
-    "Zoom Level (%)",
-    min_value=50,
-    max_value=200,
-    value=75,
-    step=10
-)
-
 landmark_names = [
     "A", "B", "C", "D",
     "E", "F", "G", "H"
@@ -155,15 +147,6 @@ display_image = Image.fromarray(
     cv2.cvtColor(
         image,
         cv2.COLOR_BGR2RGB
-    )
-)
-
-width, height = display_image.size
-
-display_image = display_image.resize(
-    (
-        int(width * zoom / 100),
-        int(height * zoom / 100)
     )
 )
 
