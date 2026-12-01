@@ -44,7 +44,7 @@ if st.button(
     try:
 
         model = YOLO(
-            "models/best.pt"
+            "best.pt"
         )
 
         image_np = np.array(
@@ -102,5 +102,5 @@ if "annotated_image" in st.session_state:
     ):
 
         st.switch_page(
-            "pages/3_Landmark_Editing.py"
+            "3_Landmark_Editing.py"
         )
